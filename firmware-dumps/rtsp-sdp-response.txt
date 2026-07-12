@@ -1,0 +1,38 @@
+Response to DESCRIBE / initial connection on rtsp://<device-ip>:554/
+(captured via `ffprobe -rtsp_transport udp -timeout 5000000 -v verbose -i rtsp://<device-ip>:554/`)
+
+v=0
+o=- 1169291891657698 1 IN IP4 192.168.0.104
+s=HAVA Media Server ver. 0.56.14
+i=HAVA audio video live media server
+c=IN IP4 0.0.0.0
+t=0 0
+m=audio 0 RTP/AVP 97
+i=Audio channel in MPEG4_AAC format
+a=rtpmap:97 MPEG4-GENERIC/90000
+a=fmtp:97 streamtype=5;profile-level-id=1;mode=AAC-hbr;sizelength=13;indexlength=3;indexdeltalength=3;config=1410
+a=mpeg4-esid:101
+a=control:track2
+m=video 0 RTP/AVP 96
+i=Video channel in MPEG4 VBR format
+a=mpeg4-esid:224
+a=control:track1
+a=rtpmap:96 MP4V-ES/90000
+a=fmtp:96 profile-level-id=240;config=000001b0f3000001b509000001000000012008845d4c307d30a041e14c2040404c404c5858585858586860686c6c6c686868686c6c6c7474748888887474746c6c7474808088889498948c8c888c9898a0a0a0c0c0b8b8e0e0e915154d0f
+
+Decoded stream summary (ffprobe, over UDP transport):
+  Stream #0:0: Audio: aac, 90000 Hz, stereo, fltp
+  Stream #0:1: Video: mpeg4 (Advanced Simple Profile), 320x240 [SAR 1:1 DAR 4:3], 29.97 tbr, 90k tbn
+
+Notes:
+- This SDP was returned with NO video source connected to any input on the device —
+  havasrv encodes/streams continuously from boot regardless of client connection or
+  signal presence. Confirmed no "warm up" delay: the RTSP stream is live the moment
+  the device finishes booting and getting a network address.
+- TCP transport (`-rtsp_transport tcp`) fails with "Nonmatching transport in server
+  reply" / "Invalid data found when processing input" — this server does not
+  negotiate TCP-interleaved RTP correctly with modern ffmpeg/ffprobe. Always use
+  `-rtsp_transport udp`.
+- Add `-timeout 5000000` (or similar) when using UDP transport — without an explicit
+  ffprobe/ffmpeg internal timeout, a stalled UDP negotiation can hang indefinitely
+  and ignore the shell `timeout` wrapper.

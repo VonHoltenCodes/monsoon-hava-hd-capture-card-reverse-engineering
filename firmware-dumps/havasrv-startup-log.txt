@@ -1,0 +1,71 @@
+Captured by running `havasrv --help` over the telnet shell (the unrecognized flag
+causes it to print its own init log to the terminal before showing usage/version).
+
+havasrv_init_hava: i2c subsystem initialization started
+i2clib_testlib: read epics_as1: 0x05
+i2clib_testlib: read epics_as2: 0x05
+i2clib_testlib: read decoder status1: 0xc8 BW
+i2clib_testlib: DSP regs read/write test start
+i2clib_testlib: BBPR feedback: 0x01 0x01 0x00
+i2clib_testlib: DSP regs read/write test ended: SUCCESS
+i2clib_init: test i2clib OK
+i2clib_init: best performance set for AICO - OK
+i2clib_init: setting phase control for IF - OK
+i2clib_init: AUX2,3,4 blocked successfully
+i2clib_init: Stereo tuned successfully
+i2clib_init: common registers setting: successfully
+i2clib_init: aout1 pass through successfully
+havasrv_init_hava: i2c subsystem initialization endeded SUCCESSFULLY
+havasrv_init_hava: TVlib initialization started
+TV_init_library: initing BCSH
+TV_init_library: initing BCSH ended successfully
+havasrv_init_hava: TVlib initialization endeded SUCCESSFULLY
+Try reading configuration file /config/havasrv_mainch.cfg.
+Success
+Try reading configuration file /config/havasrv_rem_ch.cfg.
+Success
+Try reading configuration file /config/havasrv.cfg.
+---> ADMIN_PASSWD : 0000
+---> POWUSR_PASSWD :
+---> USER_PASSWD :
+---> IRB_TUNER_MAP : -1
+---> P2P_SERVER_IP : 66.226.77.110
+---> P2P_SERVER_PORT : 1234
+---> EXTERNAL_PORT : 56123
+---> TV_COUNTRY : 1
+---> TV_SYSTEM : 0
+---> TV_SOURCE : 1
+---> AP_DHCPD : ON
+---> AP_BRIDGE : ON
+---> AP_DHCPD_FIRST_IP : 192.168.123.100
+---> AP_DHCPD_LAST_IP : 192.168.123.200
+---> ETH_DHCPD : ON
+---> ETH_DHCPD_FIRST_IP : 192.168.1.10
+---> ETH_DHCPD_LAST_IP : 192.168.1.154
+---> HAVA_SN : PA074804-313
+---> HAVA_ID : 85d1d4731b80360c18fe353c95d24118
+---> HAVA_KEY : c3c8091a2f2c991571949422ccc64672
+---> VIDEO_SYSTEM : 0
+havasrv: unrecognized option `--help'
+
+havasrv   ver. 0.56.14  May  5 2007 13:27:47   by Igor Fadin & Ilya Panfilov
+
+Description: wireless multicast/unicast multimedia stream broadcasting server
+  for VIXS board
+
+Copyright:   (w) copyright reserved
+
+Usage:
+havasrv  [-Ddh?] [-L {file|syslog|off}] [-{A|a}] [-{V|v}] [-m mmmm] [-M MMMM]
+   -m mmmm   - minimum allowed bitrate in channel main, in kbps (128...16000, default:1024)
+   -M MMMM   - maximum allowed bitrate in channel main, in kbps (128...16000, default:10240)
+   -r rrrr   - minimum allowed bitrate in channel remview, in kbps (128...16000, default:128)
+   -R RRRR   - maximum allowed bitrate in channel remview, in kbps (128...16000, default:1000)
+   -V/v - on/off video channel (default:on)
+   -A/a - on/off audio channel (default:on)
+   -L   - logging turn on to the syslog or "havasrv.log" or turn it off
+   -P   - pid_file (/var/run/havasrv.pid)
+   -T   - turnon traffic monitor log (default:off) Be careful!! This is for debug only!
+   -D   - debug msg on
+   -d   - run as daemon
+   -h/? - view this help

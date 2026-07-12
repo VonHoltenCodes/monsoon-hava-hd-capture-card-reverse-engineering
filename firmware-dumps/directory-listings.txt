@@ -1,0 +1,125 @@
+=== uname -a ===
+Linux HAVAMONSOON 2.4.31-uc0 #63 Thu Nov 2 14:56:14 Russia-Tomsk 2006 armv5b unknown
+
+=== cat /proc/version ===
+Linux version 2.4.31-uc0 (vinitu@fid) (gcc version 3.3.2) #63 Thu Nov 2 14:56:14 Russia-Tomsk 2006
+
+=== ps aux ===
+  PID  Uid     VmSize Stat Command
+    1 root        488 S   init [3]
+    2 root            SW  [keventd]
+    3 root            SWN [ksoftirqd_CPU0]
+    4 root            SW  [kswapd]
+    5 root            SW  [bdflush]
+    6 root            SW  [kupdated]
+    7 root            SW  [mtdblockd]
+  107 root            SWN [jffs2_gcd_mtd4]
+  238 root        288 S   /usr/local/sbin/reset_catcher /usr/local/sbin/reset_c
+  241 root       1072 S   /sbin/syslogd -m 0 -S -L -C 500
+  306 root            SW  [ixp425 ixp0]
+  376 root        524 S   /usr/sbin/ifplugd -abpqlI -i ixp0 -d 1 -u 1 -r /usr/l
+  529 root        612 S   /bin/inetd
+  950 root        624 S   /sbin/udhcpc -p /var/run/udhcpc-ixp0.pid -i ixp0 -s /
+ 1010 root       4440 S   /usr/local/sbin/havasrv -d -L syslog -x -t
+ 1014 root        536 S   /sbin/klogd -n
+ 1015 root        528 S   /sbin/getty ttyS0 115200 vt100
+ 1016-1030, 2103 root  4440 S (x14 total) /usr/local/sbin/havasrv -d -L syslog -x -t
+ 2170 root        448 S   [telnetd]
+ 2171 root        760 S   -sh
+(NOTE: havasrv forks ~16 worker/thread processes; this is normal, not a leak.
+getty is on ttyS0 115200 -- there is a physical serial console header on the
+board, not just telnet.)
+
+=== ls -la /etc/ ===
+-rw-r--r--    1 0        0               4 FS_NUMBER
+-rwxr-xr-x    1 0        0             297 ath_load.sh
+-rwxr-xr-x    1 0        0             254 ath_unload.sh
+-rw-r--r--    1 0        0              92 bashrc
+-rwxr-xr-x    1 0        0             175 getcfg
+-rw-r--r--    1 0        0              19 hosts.allow
+-rw-r--r--    1 0        0              44 inetd.conf
+-rw-r--r--    1 0        0             284 inittab
+-rwxr-xr-x    1 0        0             142 lo.sh
+-rw-r--r--    1 0        0              13 motd
+-rw-r--r--    1 0        0              47 passwd
+-rw-r--r--    1 0        0             238 profile
+-rw-r--r--    1 0        0            6584 protocols
+-rwxr-xr-x    1 0        0           11409 rc                (see etc-rc.sh in this folder)
+-rwxr-xr-x    1 0        0            2511 rc.netup
+lrwxrwxrwx    1 0        0              22 resolv.conf -> ../var/etc/resolv.conf
+-rw-r--r--    1 0        0            8205 services
+-rw-r--r--    1 0        0              13 timestamp
+
+(no /etc/init.d -- this is a single monolithic /etc/rc script, classic
+uClinux/BusyBox style, not per-service init scripts)
+
+=== ls -la / ===
+drwxr-xr-x    bin
+drwxr-xr-x    config              (jffs2, live/active config -- see firmware-dumps/havasrv.cfg)
+drwxr-xr-x    config.default      (jffs2, factory-default fallback config)
+drwxr-xr-x    dev
+drwxr-xr-x    etc
+drwxr-xr-x    home
+drwxr-xr-x    lib
+drwxr-xr-x    lost+found
+drwxr-xr-x    mnt
+dr-xr-xr-x    proc
+drwxr-xr-x    root
+drwxr-xr-x    sbin
+drwxrwxrwt    tmp
+drwxr-xr-x    usr
+lrwxrwxrwx    var -> tmp
+
+=== ls -la /usr/local/sbin/ ===
+-rwxr-xr-x    console
+-rw-r--r--    functions
+-rwxr-xr-x    hava_update_activate.sh
+-rwxr-xr-x    havaif
+-rwxr-xr-x    havasrv            (368204 bytes -- the RTSP/encoder daemon binary)
+-rwxr-xr-x    hwconfigmng        (27244 bytes -- hardware config manager; reads/writes
+                                   low-level settings incl. wifi_essid; likely the
+                                   intended tool for changing TV_SOURCE/VIDEO_SYSTEM
+                                   rather than hand-editing havasrv.cfg)
+lrwxrwxrwx    ifdown -> ifup
+-rwxr-xr-x    ifplugd.script
+-rwxr-xr-x    ifroute
+-rwxr-xr-x    ifup
+-rwxr-xr-x    iptables
+-rwxr-xr-x    link_checkd
+-rwxr-xr-x    log_persist
+-rwxr-xr-x    reset_catcher
+-rwxr-xr-x    reset_catcher.sh
+-rwxr-xr-x    s_dhcpd
+-rwxr-xr-x    set_nameserver
+-rwxr-xr-x    udhcpc.script
+-rwxr-xr-x    upload_stat
+-rwxr-xr-x    upnp               (44333 bytes -- UPnP client, used for the now-dead
+                                   P2P/remote-access port forwarding feature)
+-rwxr-xr-x    upnpctl
+-rwxr-xr-x    version
+
+=== ls -la /config/ ===
+-rw-r--r--    CFG_NUMBER
+-rw-r--r--    ft_1_0_0.bin
+-rw-r--r--    ft_1_0_1.bin
+-rw-r--r--    hava.log
+-rw-------    havasrv.cfg              (live config, see firmware-dumps/havasrv.cfg)
+-rw-r--r--    havasrv.cfg.save
+-rw-r--r--    havasrv_mainch.cfg
+-rw-r--r--    havasrv_rem_ch.cfg
+-rw-r--r--    ifcfg-eth
+-rw-r--r--    ifcfg-wifi
+-rw-r--r--    p2p.cacert.pem          (TLS CA cert for the dead Monsoon P2P relay)
+
+=== ls -la /config.default/ ===
+-rw-r--r--    CFG_NUMBER
+-rw-r--r--    ft_1_0_0.bin
+-rw-r--r--    ft_1_0_1.bin
+-rw-r--r--    havasrv.cfg
+-rw-r--r--    havasrv_mainch.cfg
+-rw-r--r--    havasrv_rem_ch.cfg
+-rw-r--r--    ifcfg-eth
+-rw-r--r--    ifcfg-wifi
+-rw-r--r--    irb.cfg.0               (90164 bytes -- IR remote button/code map)
+-rw-r--r--    irb.cfg.1
+-rw-r--r--    p2p.cacert.pem
